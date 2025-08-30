@@ -1,55 +1,203 @@
 .header {
   position: relative;
-  z-index: 10;
-  padding: 20px 0;
+  z-index: var(--z-index-sticky);
+  padding: var(--spacing-md) 0;
 }
 
 .header-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 24px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  position: relative;
 }
 
 .logo-text {
-  font-size: 24px;
-  font-weight: 700;
-  color: white;
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-primary);
   text-decoration: none;
+  display: inline-block;
 }
 
-.nav {
+/* Desktop Navigation */
+.desktop-nav {
   display: flex;
-  gap: 32px;
+  gap: var(--spacing-xl);
   align-items: center;
 }
 
 .nav-link {
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--color-text-secondary);
   text-decoration: none;
-  font-size: 14px;
-  font-weight: 500;
-  transition: color 0.2s ease;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  transition: color var(--transition-fast);
+  position: relative;
+  padding: var(--spacing-xs) 0;
 }
 
 .nav-link:hover {
-  color: white;
+  color: var(--color-text-primary);
+}
+
+.nav-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--color-primary);
+  transition: width var(--transition-normal);
+}
+
+.nav-link:hover::after {
+  width: 100%;
+}
+
+/* CTA Buttons */
+.cta-container {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.login-link {
+  color: var(--color-text-primary);
+  text-decoration: none;
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  transition: color var(--transition-fast);
+}
+
+.login-link:hover {
+  color: var(--color-primary);
 }
 
 .cta-button {
-  background: #2563eb;
-  color: white;
+  background: var(--color-primary);
+  color: var(--color-text-primary);
   border: none;
-  padding: 12px 24px;
-  border-radius: 8px;
-  font-size: 14px;
-  font-weight: 600;
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: background var(--transition-fast), transform var(--transition-fast);
 }
 
 .cta-button:hover {
-  background: #1d4ed8;
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);
+}
+
+.cta-button:active {
+  transform: translateY(0);
+}
+
+/* Mobile Menu Button */
+.mobile-menu-button {
+  display: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: var(--spacing-xs);
+  z-index: var(--z-index-fixed);
+}
+
+.hamburger-icon {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 24px;
+  height: 18px;
+}
+
+.bar {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-color: var(--color-text-primary);
+  transition: all var(--transition-normal);
+}
+
+.bar:nth-child(1).open {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.bar:nth-child(2).open {
+  opacity: 0;
+}
+
+.bar:nth-child(3).open {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+/* Mobile Navigation */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  background: var(--color-bg-dark);
+  padding: var(--spacing-5xl) var(--spacing-xl) var(--spacing-xl);
+  flex-direction: column;
+  justify-content: flex-start;
+  transform: translateX(-100%);
+  transition: transform var(--transition-normal);
+  z-index: var(--z-index-modal);
+}
+
+.mobile-nav.open {
+  transform: translateX(0);
+}
+
+.mobile-nav .nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-xl);
+  margin-bottom: var(--spacing-3xl);
+}
+
+.mobile-nav .nav-link {
+  font-size: var(--font-size-lg);
+}
+
+.mobile-nav .cta-container {
+  flex-direction: column;
+  width: 100%;
+}
+
+.mobile-nav .login-link,
+.mobile-nav .cta-button {
+  width: 100%;
+  text-align: center;
+  padding: var(--spacing-md);
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+  .desktop-nav,
+  .desktop-cta {
+    display: none;
+  }
+  
+  .mobile-menu-button {
+    display: block;
+  }
+  
+  .mobile-nav {
+    display: flex;
+  }
+  
+  .header-container {
+    padding: var(--spacing-xs) 0;
+  }
 }

@@ -1,3 +1,98 @@
+:root {
+  /* Colors */
+  --color-primary: hsl(220, 89.8%, 45.1%); /* #2563eb */
+  --color-primary-dark: hsl(220, 89.8%, 35.1%); /* #1d4ed8 */
+  --color-accent: hsl(319, 91.7%, 51%); /* #ec4899 */
+  --color-accent-secondary: hsl(265, 89.8%, 65.1%); /* #8b5cf6 */
+  
+  /* Background colors */
+  --color-bg-dark: hsl(220, 43%, 10%); /* #0a1628 */
+  --color-bg-medium: hsl(220, 23%, 15%); /* #1a2332 */
+  --color-bg-light: hsl(220, 13%, 94%); /* #f1f5f9 */
+  
+  /* Text colors */
+  --color-text-primary: hsl(0, 0%, 100%); /* white */
+  --color-text-secondary: hsla(0, 0%, 100%, 0.8); /* rgba(255, 255, 255, 0.8) */
+  --color-text-tertiary: hsla(0, 0%, 100%, 0.6); /* rgba(255, 255, 255, 0.6) */
+  
+  /* UI colors */
+  --color-surface: hsl(220, 13%, 99%); /* #f8fafc */
+  --color-border: hsl(220, 13%, 90%); /* #e2e8f0 */
+  --color-text-dark: hsl(220, 13%, 18%); /* #1e293b */
+  --color-text-medium: hsl(220, 13%, 46%); /* #64748b */
+  --color-text-light: hsl(220, 13%, 65%); /* #94a3b8 */
+  
+  /* Status colors */
+  --color-success: hsl(160, 84%, 39%); /* #10b981 */
+  --color-warning: hsl(38, 92%, 50%); /* #f59e0b */
+  --color-error: hsl(0, 84%, 60%); /* #ef4444 */
+  
+  /* Typography */
+  --font-family-base: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  
+  --font-size-xs: 0.75rem; /* 12px */
+  --font-size-sm: 0.875rem; /* 14px */
+  --font-size-md: 1rem; /* 16px */
+  --font-size-lg: 1.125rem; /* 18px */
+  --font-size-xl: 1.25rem; /* 20px */
+  --font-size-2xl: 1.5rem; /* 24px */
+  --font-size-3xl: 1.875rem; /* 30px */
+  --font-size-4xl: 2.25rem; /* 36px */
+  --font-size-5xl: 3rem; /* 48px */
+  --font-size-6xl: 3.5rem; /* 56px */
+  
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* Spacing */
+  --spacing-xs: 0.25rem; /* 4px */
+  --spacing-sm: 0.5rem; /* 8px */
+  --spacing-md: 1rem; /* 16px */
+  --spacing-lg: 1.5rem; /* 24px */
+  --spacing-xl: 2rem; /* 32px */
+  --spacing-2xl: 2.5rem; /* 40px */
+  --spacing-3xl: 3rem; /* 48px */
+  --spacing-4xl: 4rem; /* 64px */
+  --spacing-5xl: 5rem; /* 80px */
+  
+  /* Border radius */
+  --radius-sm: 0.25rem; /* 4px */
+  --radius-md: 0.5rem; /* 8px */
+  --radius-lg: 0.75rem; /* 12px */
+  --radius-xl: 1rem; /* 16px */
+  --radius-full: 9999px;
+  
+  /* Shadows */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+  --shadow-2xl: 0 25px 50px rgba(0, 0, 0, 0.25);
+  
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 350ms ease;
+  
+  /* Z-index */
+  --z-index-dropdown: 1000;
+  --z-index-sticky: 1100;
+  --z-index-fixed: 1200;
+  --z-index-modal-backdrop: 1300;
+  --z-index-modal: 1400;
+  --z-index-popover: 1500;
+  --z-index-tooltip: 1600;
+  
+  /* Container widths */
+  --container-sm: 640px;
+  --container-md: 768px;
+  --container-lg: 1024px;
+  --container-xl: 1280px;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -5,16 +100,43 @@
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
+  font-family: var(--font-family-base);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: #0a1628;
-  color: white;
+  background: var(--color-bg-dark);
+  color: var(--color-text-primary);
   overflow-x: hidden;
+  line-height: 1.5;
+  font-size: var(--font-size-md);
 }
 
 #root {
   min-height: 100vh;
+}
+
+/* Utility classes */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Focus styles for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Responsive breakpoints */
+@media (max-width: 640px) {
+  :root {
+    --font-size-6xl: 2.5rem; /* 40px */
+    --font-size-5xl: 2rem; /* 32px */
+  }
 }
