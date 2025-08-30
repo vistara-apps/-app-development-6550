@@ -1,0 +1,18 @@
+.app {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a1628 0%, #1a2332 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.app::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.1) 100%);
+  clip-path: polygon(30% 0%, 100% 0%, 100% 100%, 70% 100%);
+  z-index: 1;
+}
