@@ -1,6 +1,6 @@
 .app {
   min-height: 100vh;
-  background: linear-gradient(135deg, #0a1628 0%, #1a2332 100%);
+  background: linear-gradient(135deg, var(--color-bg-dark) 0%, var(--color-bg-medium) 100%);
   position: relative;
   overflow: hidden;
 }
@@ -15,4 +15,20 @@
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.1) 100%);
   clip-path: polygon(30% 0%, 100% 0%, 100% 100%, 70% 100%);
   z-index: 1;
+}
+
+/* Container class for consistent spacing */
+.container {
+  width: 100%;
+  max-width: var(--container-xl);
+  margin: 0 auto;
+  padding: 0 var(--spacing-md);
+}
+
+@media (max-width: 768px) {
+  .app::before {
+    width: 100%;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+    opacity: 0.05;
+  }
 }
